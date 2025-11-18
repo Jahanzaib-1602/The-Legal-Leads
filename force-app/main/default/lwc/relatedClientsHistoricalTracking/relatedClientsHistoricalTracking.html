@@ -1,0 +1,41 @@
+<template>
+    <template if:true={clientsHistoricalTrack.length}>
+
+        <div class="slds-custom_box">
+            <h2>Related Clients` Fields Change</h2>
+
+            <div if:true = {hide} class="button-custom">
+                <lightning-button variant="brand" label="Hide" title="Primary action" onclick={showLess}></lightning-button>
+            </div>
+
+            <lightning-datatable
+                data={clientsHistoricalTrack}
+                columns={columns}
+                key-field="id"
+                hide-checkbox-column="true"
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+
+            <div if:true = {show} class="button-custom">
+                <lightning-button variant="brand" label="Show all" title="Primary action" onclick={showMore}></lightning-button>
+            </div>
+            <div if:true = {hide} class="button-custom">
+                <lightning-button variant="brand" label="Hide" title="Primary action" onclick={showLess}></lightning-button>
+            </div>
+        </div>
+
+    </template>
+
+    <template if:false={clientsHistoricalTrack.length}>
+
+        <div class="slds-custom_box">
+            <h2>Related Clients` Fields Change</h2>
+            <p>There are not related records</p>
+        </div>
+
+    </template>
+
+    <template if:true={error}>
+        <p class="slds-text-color_error">{error}</p>
+    </template>
+</template>

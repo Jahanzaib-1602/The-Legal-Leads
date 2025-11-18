@@ -1,0 +1,47 @@
+<template>
+    <!-- Modal to show either sales agent restriction or 90-day notice -->
+    <template if:true={showModal}>
+        <section class="slds-modal slds-fade-in-open" onclick={handleBackdropClick}>
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Header -->
+                <header class="slds-modal__header">
+                    <template if:true={isSalesAgent}>
+                        <h2 class="slds-text-heading_medium">DO NOT PROCEED</h2>
+                    </template>
+                    <template if:false={isSalesAgent}>
+                        <h2 class="slds-text-heading_medium">Warning</h2>
+                    </template>
+
+                </header>
+
+                <!-- Modal/Popup Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <!-- Display this message if the user is a Sales Agent -->
+                     <template if:true={showCreationNotice}>
+                    
+                        <template if:true={isSalesAgent}>
+                            <p>Sales Agents cannot proceed further with this Lead. Please review with your supervisor.</p>
+                        </template>
+
+                        <!-- Display this message if the Lead was created 90 days ago or more -->
+                        <template if:false={isSalesAgent}>
+                            <p>This Lead was created 90 days ago or more. Proceed with caution.</p>
+                        </template>
+                    </template>
+                </div>
+
+                <!-- Modal/Popup Footer -->
+                <footer class="slds-modal__footer">
+                    <template if:true={isSalesAgent}>
+                        <button class="slds-button slds-button_brand" onclick={closeModal}>Close</button>
+                    </template>
+                    <!-- Disable the "Proceed" button if the user is a Sales Agent -->
+                    <template if:false={isSalesAgent}>
+                        <button class="slds-button slds-button_brand" onclick={proceed}>Proceed</button>
+                    </template>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

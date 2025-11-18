@@ -1,0 +1,4 @@
+<apex:page controller="ImageToPdfController" renderAs="pdf" 
+           showHeader="false" sidebar="false" standardStylesheets="false">
+    <apex:outputText value="{!imageData}" escape="false"/>
+</apex:page>

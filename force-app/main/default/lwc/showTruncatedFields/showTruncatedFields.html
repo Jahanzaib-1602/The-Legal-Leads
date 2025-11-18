@@ -1,0 +1,13 @@
+<template>
+  <template if:true={fieldValue}>
+    <div class={descriptionClass}>
+      <strong>Medical Records Description (General):</strong><br />
+      {fieldValue}
+    </div>
+    <a onclick={toggleView} class="toggle-link">{toggleLabel}</a>
+  </template>
+
+  <template if:false={fieldValue}>
+    <p>Medical Records Description Not Available/Not Found</p>
+  </template>
+</template>

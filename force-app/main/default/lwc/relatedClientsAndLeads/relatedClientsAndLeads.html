@@ -1,0 +1,44 @@
+<template>
+    <template if:false={error}>
+
+        <div class="slds-custom_box">
+            <h2>Related Prospects</h2>
+            
+        <div if:true={clientsAndLeads.length}>
+            <div if:true = {hide} class="button-custom">
+                <lightning-button variant="brand" label="Hide" title="Primary action" onclick={showLess}></lightning-button>
+            </div>
+            <lightning-datatable
+                data={clientsAndLeads}
+                columns={columns}
+                key-field="id"
+                hide-checkbox-column="true"
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+
+            <div if:true = {show} class="button-custom">
+                <lightning-button variant="brand" label="Show all" title="Primary action" onclick={showMore}></lightning-button>
+            </div>
+            <div if:true = {hide} class="button-custom">
+                <lightning-button variant="brand" label="Hide" title="Primary action" onclick={showLess}></lightning-button>
+            </div>
+        </div>
+
+        <p if:false={clientsAndLeads.length}>There are not related records</p>
+        </div>
+
+    </template>
+
+    <!-- <template if:false={clientsAndLeads.length}>
+        
+        <div class="slds-custom_box">
+            <h2>Related Clients and Prospects</h2>
+            <p>There are not related records</p>
+        </div>
+
+    </template> -->
+
+    <template if:true={error}>
+        <p class="slds-text-color_error">{error}</p>
+    </template>
+</template>

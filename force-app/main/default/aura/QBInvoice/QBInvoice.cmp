@@ -1,0 +1,25 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" controller="QBInvoice">
+	<aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="result" type="Boolean" default="False" />
+    <aura:attribute name="Loader" type="Boolean" default="true" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:html tag="style">
+        .slds-modal__container{
+        width: auto
+        height : auto;
+        }
+        .modal-body{
+        height : 352px !important;
+        max-height: 502px !important;
+        }
+    </aura:html>
+    <aura:if isTrue="{!v.Loader}">
+        <div class="slds-align_absolute-center" style="padding-top:175px">
+            <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_inline slds-spinner_brand">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+</aura:component>

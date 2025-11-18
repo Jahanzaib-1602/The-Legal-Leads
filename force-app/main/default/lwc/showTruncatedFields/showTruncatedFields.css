@@ -1,0 +1,18 @@
+.truncated {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.full {
+  white-space: pre-wrap;
+}
+
+.toggle-link {
+  color: #0070d2;
+  cursor: pointer;
+  margin-top: 4px;
+  display: inline-block;
+}

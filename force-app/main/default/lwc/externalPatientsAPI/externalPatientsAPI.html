@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="External Patients API Actions" icon-name="standard:lead">
+        <div class="slds-p-around_medium">
+            <p class="slds-m-bottom_medium">
+                Use the buttons below to manage this Lead's data in the External Patient API.
+            </p>
+
+            <lightning-button-group>
+                <lightning-button label="Create Patient" onclick={handleCreatePatient} variant="brand"></lightning-button>
+                <lightning-button label="Update Patient Data" onclick={handleUpdatePatient}></lightning-button>
+                <lightning-button label="Check Status / Get Details" onclick={handleGetPatient} variant="neutral"></lightning-button>
+            </lightning-button-group>
+
+            <div if:true={response} class="slds-m-top_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">API Response</h3>
+                <div class="slds-box slds-theme_shade">
+                    <pre>{response}</pre>
+                </div>
+            </div>
+             <div if:true={error} class="slds-m-top_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">Error</h3>
+                <div class="slds-box slds-theme_error">
+                    <pre>{error}</pre>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

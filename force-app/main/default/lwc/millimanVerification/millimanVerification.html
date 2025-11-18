@@ -1,0 +1,32 @@
+<template>
+  <lightning-card title="Medical Record Verification">
+    <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+      <lightning-button
+        label="Create Case"
+        variant="brand"
+        onclick={handleCreateCase}
+        data-action="createCase"
+        class="slds-m-right_small"
+        disabled={isCreateCaseDisabled}
+      >
+      </lightning-button>
+
+      <lightning-button
+        label="Check Result"
+        variant="brand-outline"
+        onclick={handleCheckResult}
+        data-action="checkResult"
+        class="slds-m-right_small"
+      >
+      </lightning-button>
+
+      <template if:true={message}>
+        <div
+          class="slds-m-top_medium slds-box slds-theme_info message-text" >
+          <!-- style={messageStyle}> -->
+          <p>{message}</p>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

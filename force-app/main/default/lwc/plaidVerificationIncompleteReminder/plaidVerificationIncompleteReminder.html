@@ -1,0 +1,28 @@
+<template>
+  <template if:true={showModal}>
+    <!-- Modal to show reminder -->
+    <section class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <!-- Modal Header -->
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Reminder: Plaid ID Verification Incomplete</h2>
+        </header>
+
+        <!-- Modal Body -->
+        <div class="slds-modal__content slds-p-around_medium">
+          <p>
+            Please ensure Plaid ID Verification is complete and successful before proceeding
+            further with this lead. If you have any questions or are unsure how to proceed with a
+            lead, please ask your team lead.
+          </p>
+        </div>
+
+        <!-- Modal Footer -->
+        <footer class="slds-modal__footer">
+          <button class="slds-button slds-button_brand" onclick={handleCloseModal}>Close</button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+</template>

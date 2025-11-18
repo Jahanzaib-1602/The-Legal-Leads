@@ -1,0 +1,33 @@
+<!-- <template>
+    
+</template> -->
+
+<!-- <template>
+    <lightning-button label="Download Records" onclick={downloadRecords}></lightning-button>
+    <lightning-spinner if:true={isLoading}></lightning-spinner>
+</template> -->
+
+
+<template>
+    <lightning-card title="Download List Data Test LWC">
+        <div class="slds-p-left_medium slds-p-right_medium">
+            <lightning-combobox
+            name="listView"
+            label="Select List View"
+            value={selectedListView}
+            placeholder="Select a list view"
+            options={listViewOptions}
+            onchange={handleListViewChange}>
+        </lightning-combobox>
+    
+        <lightning-button
+            label="Download Records"
+            onclick={downloadRecords}
+            disabled={isDownloadDisabled}>
+        </lightning-button>
+    
+        <lightning-spinner if:true={isLoading}></lightning-spinner>
+        </div>
+    </lightning-card>
+    
+</template>

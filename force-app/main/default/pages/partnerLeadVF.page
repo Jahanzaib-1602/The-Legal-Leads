@@ -1,0 +1,201 @@
+<apex:page standardController="Lead" extensions="LeadDetailExtension" docType="html-5.0">
+    <html>
+        <head>
+            <style>
+                body {
+                    font-family: Salesforce Sans, Arial, sans-serif;
+                    margin: 0;
+                    padding: 0;
+                    background-color: #f4f6f9;
+                }
+                .container {
+                    max-width: 900px;
+                    margin: 20px auto;
+                    padding: 20px;
+                    background: #ffffff;
+                    border: 1px solid #d1d9e6;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                }
+                .header {
+                    font-size: 24px;
+                    color: #1e2a39;
+                    border-bottom: 2px solid #0070d2;
+                    padding-bottom: 10px;
+                    margin-bottom: 20px;
+                }
+                .section {
+                    margin-bottom: 30px;
+                }
+                .section-header {
+                    font-size: 20px;
+                    color: #0070d2;
+                    margin-bottom: 10px;
+                    border-bottom: 1px solid #d1d9e6;
+                    padding-bottom: 5px;
+                }
+                .section-content {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                }
+                .field-group {
+                    flex: 1;
+                    margin-bottom: 10px;
+                    min-width: 250px;
+                }
+                .field-groupTF {
+                    
+                    margin-bottom: 10px;
+                    max-width: 250px;
+                }
+                .label {
+                    font-weight: 600;
+                    color: #4d4d4d;
+                    display: block;
+                    margin-bottom: 10px;
+                }
+                .value {
+                    font-size: 16px;
+                    color: #1e2a39;
+                    padding: 8px 12px;
+                    background: #f4f6f9;
+                    border-radius: 4px;
+                    border: 1px solid #e0e4e9;
+                    max-width: 10px; /* Limit the width */
+                    overflow: hidden; /* Hide overflow */
+                    text-overflow: ellipsis; /* Add ellipsis (...) */
+                    white-space: nowrap;
+                }
+                .labelTF {
+                    font-weight: 600;
+                    color: #4d4d4d;
+                    display: block;
+                    margin-bottom: 10px;
+                }
+                .valueTF {
+                    font-size: 16px;
+                    color: #1e2a39;
+                    padding: 8px 12px;
+                    background: #f4f6f9;
+                    border-radius: 4px;
+                    border: 1px solid #e0e4e9;
+                    max-width: 50px !important; /* Limit the width */
+                    overflow: hidden; /* Hide overflow */
+                    text-overflow: ellipsis; /* Add ellipsis (...) */
+                    white-space: nowrap;
+                    flex-wrap: wrap;
+                }
+                .footer {
+                    margin-top: 20px;
+                    text-align: center;
+                }
+                .button {
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 14px;
+                    color: #ffffff;
+                    background-color: #0070d2;
+                    border: none;
+                    border-radius: 4px;
+                    text-decoration: none;
+                    cursor: pointer;
+                    transition: background-color 0.3s ease;
+                }
+                .button:hover {
+                    background-color: #005bb5;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <div class="header">{!Lead.Name}</div>
+
+                <!-- Lead Information Section -->
+                <div class="section">
+                    <div class="section-header">Lead Information:</div>
+                    <div class="section-content">
+                        <div class="field-group">
+                            <span class="label">Name:</span>
+                            <span class="value">{!Lead.Name}</span>
+                        </div>
+                       
+                        <div class="field-group">
+                            <span class="label">Email:</span>
+                            <span class="value">{!Lead.Email}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Phone:</span>
+                            <span class="value">{!Lead.Phone}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Lead Create Date/Time:</span>
+                            <span class="value">{!Lead.Lead_Create_Date_Time__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Diagnosis:</span>
+                            <span class="value">{!Lead.Diagnosis__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Date Diagnosed/Injury Date:</span>
+                            <span class="value">{!Lead.Date_Diagnosed_Injury_Date__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">State of Diagnosis:</span>
+                            <span class="value">{!Lead.State_of_Diagnosis__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Calling for someone?:</span>
+                            <span class="value">{!Lead.Calling_for_yourself_or_someone_else__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Disqualified Status:</span>
+                            <span class="value">{!Lead.Disqualified_Status__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Created Date/Time:</span>
+                            <span class="value">{!Lead.Created_Date_Time__c}</span>
+                        </div>
+                        
+                        
+                    </div>
+                    <div class="field-groupTF">
+                            <span class="labelTF">Trusted Form:</span>
+                            <span class="valueTF">{!Lead.LP_Verification_ID__c}</span>
+                        </div>
+                </div>
+
+                <!-- Vendor Information Section (if applicable) -->
+                
+                <div class="section">
+                    <div class="section-header">Vendor Information</div>
+                    <div class="section-content">
+                        <div class="field-group">
+                            <span class="label">Vendor Lead Status:</span>
+                            <span class="value">{!Lead.Vendor_Lead_Status__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Vendor Name:</span>
+                            <span class="value">{!vendorName}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Vendor Lead Order:</span>
+                            <span class="value">{!vendorLeadOrderName}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Referring Agent:</span>
+                            <span class="value">{!Lead.Referring_Agent__c}</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="label">Vendor Source:</span>
+                            <span class="value">{!Lead.Vendor_Source__c}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class = "section">
+                    <!-- <chatter:feed entityId="{!$User.Id}"/> -->
+                </div>
+            </div>
+        </body>
+    </html>
+</apex:page>

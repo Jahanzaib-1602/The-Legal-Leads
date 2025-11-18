@@ -1,0 +1,112 @@
+<aura:component
+  implements="force:appHostable,force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,forceCommunity:availableForAllPageTypes,force:hasRecordId"
+  access="global"
+  controller="CreatePlaidIDVerificationSession"
+>
+  <aura:attribute name="recordId" type="Id" />
+  <aura:attribute name="resultMessagePhone" type="String" />
+  <aura:attribute name="resultMessagePlaid" type="String" />
+  <aura:attribute name="plaidIdUrl" type="String" />
+  <aura:attribute name="plaidId" type="String" />
+  <aura:attribute name="isLoading" type="Boolean" default="false" />
+  <aura:attribute name="isButtonDisabled" type="Boolean" default="false" />
+  <aura:attribute name="showConfirmationDialog" type="Boolean" default="false" />
+  <aura:attribute name="selectedPhoneNumber" type="String" />
+  <aura:attribute name="phoneNumbers" type="List" />
+  <aura:attribute name="leadName" type="String" />
+
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+  <div class="slds-align_absolute-center slds-p-around_medium custom-container custom-height-component">
+    <div class="container-bottom-medium custom-flex-column">
+      <div class="slds-m-bottom_medium">
+        <h2 class="slds-text-heading_medium">Do you want to create Plaid ID Verification Link?</h2>
+      </div>
+      <div class="slds-m-bottom_medium">
+        <lightning:button
+          class="slds-button slds-button_brand"
+          onclick="{!c.createPlaidIDVerificationSession}"
+          disabled="{!v.isButtonDisabled}"
+          >Create</lightning:button
+        >
+      </div>
+      <div class="slds-m-top_medium">
+        <aura:if isTrue="{!v.isLoading}">
+          <div class="slds-spinner_container custom-spinner">
+            <div role="status" class="slds-spinner slds-spinner_medium">
+              <span class="slds-assistive-text">Loading</span>
+              <div class="slds-spinner__dot-a"></div>
+              <div class="slds-spinner__dot-b"></div>
+            </div>
+          </div>
+        </aura:if>
+        <div class="slds-m-top_medium">
+          <aura:if isTrue="{!not(empty(v.resultMessagePlaid))}">
+            <div class="slds-text-body_regular result-message-plaid">{!v.resultMessagePlaid}</div>
+          </aura:if>
+        </div>
+        <div class="results-container">
+          <div class="results-pop-up">
+            <aura:if isTrue="{! not(v.isLoading) &amp;&amp; not(empty(v.plaidId)) }">
+              <div class="slds-text-body_regular plaid-id">Plaid ID: {!v.plaidId}</div>
+            </aura:if>
+            <aura:if isTrue="{! not(v.isLoading) &amp;&amp; not(empty(v.plaidIdUrl)) }">
+              <div class="slds-text-body_regular plaid-id-url">Plaid ID URL: {!v.plaidIdUrl}</div>
+            </aura:if>
+          </div>
+          <div class="button-section">
+            <aura:if isTrue="{! not(v.isLoading) &amp;&amp; not(empty(v.plaidIdUrl)) }">
+              <lightning:button class="slds-button slds-button_brand" onclick="{!c.sendPlaidLink}"
+                >Send Plaid Link</lightning:button
+              >
+            </aura:if>
+          </div>
+          <div class="slds-m-top_medium">
+            <aura:if isTrue="{!not(empty(v.resultMessagePhone))}">
+              <div class="slds-text-body_regular result-message-phone">{!v.resultMessagePhone}</div>
+            </aura:if>
+          </div>
+        </div>
+        <aura:if isTrue="{!v.showConfirmationDialog}">
+          <section
+            role="dialog"
+            tabindex="-1"
+            aria-labelledby="modal-heading-01"
+            aria-modal="true"
+            aria-describedby="modal-content-id-1"
+            class="slds-modal slds-fade-in-open"
+          >
+            <div class="slds-modal__container">
+              <header class="slds-modal__header">
+                <h2 id="dialog-heading-01" class="slds-text-heading_medium">Confirmation</h2>
+              </header>
+              <div class="slds-modal__content slds-p-around_medium">
+                <lightning:combobox
+                  name="phoneNumbers"
+                  label="Select Phone Number"
+                  value="{!v.selectedPhoneNumber}"
+                  options="{!v.phoneNumbers}"
+                  placeholder="Choose a phone number"
+                />
+                Send Plaid Link to selected number?
+              </div>
+              <footer class="slds-modal__footer">
+                <lightning:button
+                  class="slds-button slds-button_neutral"
+                  onclick="{!c.declineConversion}"
+                  >Cancel</lightning:button
+                >
+                <lightning:button
+                  class="slds-button slds-button_brand"
+                  onclick="{!c.confirmConversion}"
+                  >Send</lightning:button
+                >
+              </footer>
+            </div>
+          </section>
+          <!-- <div class="slds-backdrop slds-backdrop_open"></div> -->
+        </aura:if>
+      </div>
+    </div>
+  </div>
+</aura:component>

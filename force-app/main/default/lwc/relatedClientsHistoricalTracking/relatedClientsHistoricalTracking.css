@@ -1,0 +1,25 @@
+.slds-custom_box{
+    background-color: white;
+    padding: 0.75rem;
+    border: 1px solid rgb(201, 201, 201);
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.10);
+}
+
+h2 {
+    font-size: 1rem; 
+    font-weight: bold;
+    text-align: center;
+    padding-bottom: 0.75rem;
+}
+
+p {
+    text-align: center;
+    padding-bottom: 0.75rem;
+}
+
+.button-custom{
+    text-align: center;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}

@@ -1,0 +1,90 @@
+<template>
+    <lightning-card title="Background and Medical Reports" style="text-align: center;">
+        <div class="lwc-container">
+            <template if:true={isLoading}>
+                <div class="backdrop">
+                    <lightning-spinner alternative-text="Loading..." size="large"></lightning-spinner>
+                </div>
+            </template>
+
+            <div class="slds-p-around_medium slds-text-align_center slds-border_bottom">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">Background Report</h3>
+                <lightning-button 
+                    variant="neutral"
+                    label={backgroundLabel}
+                    onclick={handleBackground}
+                    class="slds-m-around_small"
+                    disabled={isBackgroundDisabled}>
+                </lightning-button>
+
+                <template if:true={showSendButtons}>
+                <lightning-button 
+                    variant="brand"
+                    label="Send Background to BP"
+                    onclick={handleSendBackground}
+                    class="slds-m-around_small slds-hide"
+                    disabled={isSendBackgroundDisabled}>
+                </lightning-button>
+                </template>
+            </div>
+
+            <div class="slds-p-around_medium slds-text-align_center">
+                 <h3 class="slds-text-heading_small slds-m-bottom_small">Medical Report</h3>
+                <lightning-button 
+                    variant="neutral"
+                    label={medicalLabel}
+                    onclick={handleMedical}
+                    class="slds-m-around_small"
+                    disabled={isMedicalDisabled}>
+                </lightning-button>
+
+                <template if:true={showSendButtons}>
+                <lightning-button 
+                    variant="brand"
+                    label="Send Medical to BP"
+                    onclick={handleSendMedical}
+                    class="slds-m-around_small slds-hide"
+                    disabled={isSendMedicalDisabled}>
+                </lightning-button>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>
+<!-- <template>
+    <lightning-card title="Background and Medical Reports" style="text-align: center;">
+        <div class="lwc-container">
+            <template if:true={isLoading}>
+                <div class="backdrop">
+                    <lightning-spinner alternative-text="Loading..." size="large"></lightning-spinner>
+                </div>
+            </template>
+
+            <div class="slds-p-around_medium slds-text-align_center">
+                <lightning-button 
+                    variant="brand"
+                    label={backgroundLabel}
+                    onclick={handleBackground}
+                    class="slds-m-around_small"
+                    disabled={isBackgroundDisabled}>
+                </lightning-button>
+
+                <lightning-button 
+                    variant="brand"
+                    label={medicalLabel}
+                    onclick={handleMedical}
+                    class="slds-m-around_small"
+                    disabled={isMedicalDisabled}>
+                </lightning-button>
+
+
+            </div>
+
+            <template if:true={message}>
+                <div class="slds-p-around_medium">
+                    <lightning-formatted-text value={message}></lightning-formatted-text>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template> -->

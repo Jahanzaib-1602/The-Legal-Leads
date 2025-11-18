@@ -1,0 +1,146 @@
+<!-- <template>
+    <lightning-card title="Deleted Records Viewer">
+        <div class="slds-m-around_medium">
+            <lightning-combobox
+                label="Select Object"
+                value={selectedObject}
+                options={objectOptions}
+                onchange={handleObjectChange}>
+            </lightning-combobox>
+
+            <lightning-dual-listbox
+                label="Select Fields"
+                name="fields"
+                options={fieldOptions}
+                value={selectedFields}
+                onchange={handleFieldChange}
+                disabled={isFieldSelectionDisabled}>
+            </lightning-dual-listbox>
+
+            <lightning-input
+                label="Search by Name"
+                value={searchTerm}
+                onchange={handleSearchChange}>
+            </lightning-input>
+
+            <lightning-button
+                class="slds-m-top_medium"
+                label="Search"
+                onclick={handleSearch}>
+            </lightning-button>
+
+            <template if:true={paginatedRecords.length}>
+                <div class="datagrid-container">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={paginatedRecords}
+                        columns={columns}
+                        hide-checkbox-column="true"
+                        oncolumnresize={handleColumnResize}>
+                    </lightning-datatable>
+                </div>
+
+                <div class="slds-grid slds-m-top_medium">
+                    <lightning-button 
+                        label="Previous" 
+                        onclick={handlePreviousPage} 
+                        disabled={isPreviousDisabled}>
+                    </lightning-button>
+
+                    <lightning-button 
+                        label="Next" 
+                        onclick={handleNextPage} 
+                        disabled={isNextDisabled}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    {error}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template> -->
+
+
+<template>
+    <lightning-card title="Deleted Records Viewer">
+        <div class="slds-m-around_medium">
+            <!-- Object Selection -->
+            <lightning-combobox
+                label="Select Object"
+                value={selectedObject}
+                options={objectOptions}
+                onchange={handleObjectChange}>
+            </lightning-combobox>
+
+            <!-- Field Selection -->
+            <lightning-dual-listbox
+                label="Select Fields"
+                name="fields"
+                options={fieldOptions}
+                value={selectedFields}
+                onchange={handleFieldChange}
+                disabled={isFieldSelectionDisabled}>
+            </lightning-dual-listbox>
+
+            <!-- Search Term -->
+            <lightning-input
+                label="Search by Name"
+                value={searchTerm}
+                onchange={handleSearchChange}>
+            </lightning-input>
+
+            <!-- Search Button -->
+            <lightning-button
+                class="slds-m-top_medium"
+                label="Search"
+                onclick={handleSearch}>
+            </lightning-button>
+
+            <!-- Results Table with Scroll -->
+            <template if:true={paginatedRecords.length}>
+                <div class="datagrid-container">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={paginatedRecords}
+                        columns={columns}
+                        hide-checkbox-column="true"
+                        onrowaction={handleRowAction}
+                        oncolumnresize={handleColumnResize}>
+                    </lightning-datatable>
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="slds-grid slds-m-top_medium">
+                    <lightning-button 
+                        label="Previous" 
+                        onclick={handlePreviousPage} 
+                        disabled={isPreviousDisabled}>
+                    </lightning-button>
+
+                    <lightning-button 
+                        label="Next" 
+                        onclick={handleNextPage} 
+                        disabled={isNextDisabled}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:false={paginatedRecords.length}>
+                <div class="slds-text-align_center slds-m-top_medium">
+                    <p>No records to display.</p>
+                </div>
+            </template>
+
+            <!-- Error Message -->
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    {error}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

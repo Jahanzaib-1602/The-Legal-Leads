@@ -1,0 +1,14 @@
+.custom-container{
+	color : black;
+}
+.datagrid-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    height: 600px; /* Adjust as needed */
+    width: 100%;
+}
+
+.custom-column {
+    /* Default width for columns */
+    min-width: 200px;
+}

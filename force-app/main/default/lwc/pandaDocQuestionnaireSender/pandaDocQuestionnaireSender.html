@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="PandaDoc CMD HIPAA & Questionnaire" icon-name="standard:document">
+        <div class="slds-p-around_medium slds-grid slds-gutters slds-wrap">
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                <lightning-button
+                    variant="brand"
+                    label="Send to Primary Email & SMS"
+                    onclick={handleSendToPrimary}
+                    disabled={areButtonsDisabled} class="slds-size_1-of-1">
+                </lightning-button>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                <lightning-button
+                    variant="neutral"
+                    label="Send to Secondary Email & SMS"
+                    onclick={handleSendToSecondary}
+                    disabled={areButtonsDisabled} class="slds-size_1-of-1">
+                </lightning-button>
+            </div>
+
+        </div>
+
+        <div slot="footer" class={statusContainerClass}>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                <p class="slds-text-color_weak slds-p-top_x-small">{statusMessage}</p> 
+            </template>
+            <template if:false={isLoading}>
+                <p class={statusMessageClass}>{statusMessage}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

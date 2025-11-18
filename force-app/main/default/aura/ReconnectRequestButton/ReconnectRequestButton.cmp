@@ -1,0 +1,56 @@
+<aura:component implements="force:appHostable,force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global"  controller="ReplacementRequestController">   
+    <aura:attribute name="replacementReason" type="String" />
+     <aura:attribute name="fileNames" type="String[]" />
+    <aura:attribute name="documentIds" type="String[]" />
+     <aura:attribute name="filePreviews" type="Object[]" />
+     <aura:attribute name="showConfirm" type="Boolean" default="true"/>
+    <aura:html tag="style">
+        .mb2{
+        	margin-bottom: 2px;
+        }
+        .slds-modal__container{
+        width: auto
+        height : auto;
+        }
+        .modal-body{
+        height : 352px !important;
+        max-height: 502px !important;
+        }
+    </aura:html>    
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal  slds-fade-in-open">
+            <aura:if isTrue="{!v.showConfirm}">
+            <div class="slds-modal__container">
+                
+                <header class="slds-modal__header">
+                    <h2 id="dialog-heading-01" class="slds-text-heading_medium">Reconnect Request</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_xx-small">
+                    <div class = "mb2"><lightning:textarea aura:id="reasonInput" value="{!v.replacementReason}" placeholder="Enter Reconnect Request reason..." /></div>
+                	  
+                    <aura:if isTrue="{!not(empty(v.filePreviews))}">
+                        <aura:iteration items="{!v.filePreviews}" var="filePreview">
+                             <lightning:fileCard fileId="{!filePreview.ContentDocumentId}" />
+                        </aura:iteration>
+                    </aura:if>
+                     <!-- File upload component -->
+                    <lightning:fileUpload
+                        label="Attach Files"
+                        multiple="true"
+                        accept=".pdf, .png, .jpg, .wav, .mp3, .csv"
+                        recordId="{!v.recordId}"
+                        onuploadfinished="{!c.handleFileUpload}"
+                    />
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning:button class="slds-button slds-button_neutral" onclick="{!c.declineConversion}">Cancel</lightning:button>
+					<lightning:button class="slds-button slds-button_brand" onclick="{!c.confirmReplacementRequest}">Confirm</lightning:button>
+
+                </footer>
+                </div>
+                <aura:set attribute="else">
+                   <lightning:spinner alternativeText="Loading" size="medium" />
+                </aura:set>
+            </aura:if>  
+        </section>
+     <div class="slds-backdrop slds-backdrop_open"></div>
+</aura:component>

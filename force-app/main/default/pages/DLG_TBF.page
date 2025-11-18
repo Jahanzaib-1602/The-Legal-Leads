@@ -1,0 +1,184 @@
+<apex:page renderAs="pdf" 
+    standardController="Client__c"
+    extensions="BPClientPDFController"
+    showHeader="false" 
+    applyHtmlTag="false" 
+    applyBodyTag="false"
+>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Case Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #000;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 15px;
+    }
+    .logo {
+      max-width: 250px;
+      margin-bottom: 15px;
+    }
+    .section-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      background-color: #f2f2f2;
+      padding: 8px;
+      margin: 20px 0 15px;
+      border: 1px solid #ddd;
+    }
+    .field-row {
+      margin: 8px 0;
+    }
+    .field-label {
+      font-weight: bold;
+      display: inline-block;
+      min-width: 240px;
+    }
+    .notes {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 20px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>{!Client__c.Name}</h1>
+    <h2>{!Client__c.Campaign_Type__c}</h2>
+  </div>
+
+  <div class="section-title">CONTACT INFORMATION</div>
+  <div class="field-row"><span class="field-label">Name:</span> {!Client__c.Name}</div>
+  <div class="field-row"><span class="field-label">Phone:</span> {!Client__c.Phone__c}</div>
+  <div class="field-row"><span class="field-label">Email:</span> {!Client__c.Email__c}</div>
+  <div class="field-row"><span class="field-label">Address:</span>
+    {!Client__c.Street__c}, {!Client__c.City__c}, {!Client__c.State__c}, {!Client__c.Zip_Code__c}, US
+  </div>
+  <div class="field-row"><span class="field-label">Best Contact Time:</span> {!Client__c.Best_Contact_Time__c}</div>
+  <div class="field-row"><span class="field-label">Best Contact Method:</span> {!Client__c.Best_Contact_Method__c}</div>
+  <div class="field-row"><span class="field-label"> Emergency contact name:</span> {!Client__c.Emergency_contact_name__c}</div>
+  <div class="field-row"><span class="field-label">Emergency contact phone:</span> {!Client__c.Emergency_contact_phone__c}</div>
+  <div class="field-row"><span class="field-label">Emergency contact relationship:</span> {!Client__c.Emergency_contact_relationship__c}</div>
+  <div class="field-row"><span class="field-label"> May we contact you by text message with case updates?</span>Yes</div>
+
+
+  <div class="section-title">LEAD INFORMATION</div>
+  <div class="field-row"><span class="field-label">Are you calling for yourself or on behalf of the injured party:</span>
+    {!Client__c.Calling_for_yourself_or_someone_else__c}</div>
+  <div class="field-row"><span class="field-label">If calling for someone else, name of claimant:</span>
+    {!Client__c.Name_of_Claimant_if_calling_for_someone__c}</div>
+  <div class="field-row"><span class="field-label">Relationship to the injured child:</span> {!Client__c.Relationship_to_that_person__c}</div>
+  <div class="field-row"><span class="field-label">Deceased:</span> {!Client__c.Deceased__c}</div>
+  <div class="field-row"><span class="field-label">Title of Fiduciary:</span>
+    {!Client__c.Relationship_to_the_Deceased__c}</div>
+  <div class="field-row"><span class="field-label">Date Deceased:</span> {!Client__c.Date_Deceased__c}</div>
+  <div class="field-row"><span class="field-label">State Deceased:</span> {!Client__c.Deceased_State__c}</div>
+  
+  <div class="section-title">INTAKE</div>
+
+<!--For TOXIC BABY FOOD CAMPAIGN-->
+<apex:outputPanel rendered="{!IsToxicBabyFood}">
+  <div class="field-row"><span class="field-label">Are you already with an attorney?:</span> No</div>
+  <div class="field-row"><span class="field-label"> Is the injured party male or female?:</span> {!Client__c.Gender__c}</div>
+  <div class="field-row"><span class="field-label"> Current age of the injured party:</span> {!Client__c.Age_at_Signup__c}</div>
+  <div class="field-row"><span class="field-label"> Injured party date of birth:</span> {!Client__c.Birth_Date__c}</div>
+  <div class="field-row"><span class="field-label"> Diagnosis:</span>
+    {!Client__c.Diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">What was the (approx.) date of ASD diagnosis (month/year)?:</span>
+    {!Client__c.Date_Diagnosed_Injury_Date__c}</div>
+  <div class="field-row"><span class="field-label"> What was the injured child’s age at the time of ASD diagnosis?:</span>
+    {!Client__c.Age_at_Diagnosis__c}</div>
+  <div class="field-row"><span class="field-label"> Has the injured child been diagnosed with Level 1,2, or 3 ASD? If yes, please identify the level:</span>
+    {!Client__c.Stage_of_cancer_at_diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">What are the injured child’s specific symptoms of ASD?:</span>
+    {!Client__c.Symptoms__c}</div> 
+  <div class="field-row"><span class="field-label"> Does the injured child have an Individualized Education Program (IEP) at school, or a similar accommodation?:</span>
+    {!Client__c.On_an_IEP_or_special_education_plan__c}</div> 
+  <div class="field-row"><span class="field-label"> Did the injured child receive any genetic testing related to his or her autism diagnosis? If yes, 
+   of your knowledge, what kind of genetic testing did the injured child receive related to his or her autism diagnosis?:</span>
+    {!Client__c.Tests_performed_to_confirm_diagnosis__c}</div>
+  <div class="field-row"><span class="field-label"> Name of doctor who conducted the genetic testing:</span>
+    {!Client__c.Name_of_Dr_who_ordered_diagnostic_test__c}</div>
+  <div class="field-row"><span class="field-label"> Date of genetic test:</span>
+    {!Client__c.Date_of_diagnostic_test__c}</div>
+  <div class="field-row"><span class="field-label"> Facility name:</span> {!Client__c.Diagnostic_test_facility__c}</div>
+  <div class="field-row"><span class="field-label"> Address:</span> N/A</div>
+  <div class="field-row"><span class="field-label"> Phone number (if known):</span>
+    N/A</div>
+  <div class="field-row"><span class="field-label"> Fax number (if known):</span>
+     N/A</div>
+  <div class="field-row"><span class="field-label">Was the injured child born premature?:</span>
+    {!Client__c.Premature_NEC__c}</div>
+  <div class="field-row"><span class="field-label">If yes, what was the injured child’s gestational age (weeks at birth)?:</span>
+    {!Client__c.How_many_weeks_was_your_child_born__c}</div>
+  <div class="field-row"><span class="field-label"> How much did the injured child weigh at the time of birth (if unknown, state unknown and provide best approximation)?:</span>
+    {!Client__c.What_was_the_child_s_birth_weight__c}</div>
+  <div class="field-row"><span class="field-label"> To the best of your knowledge, was the injured child ever diagnosed with lead poisoning before their ASD?:</span>
+    {!Client__c.Diagnosed_with_lead_poisoning_before_dx__c}</div>
+    <div class="field-row"><span class="field-label"> If yes, please explain and provide approximate date of lead poisoning diagnosis:</span>
+    {!Client__c.Date_of_lead_poisoning_diagnosis__c}</div>      
+  <div class="field-row"><span class="field-label"> To the best of your knowledge, had the injured child been diagnosed with any of the following?: </span> {!Client__c.Diagnosed_with_any_of_the_following__c}</div>
+  <div class="field-row"><span class="field-label"> How old was the birth mother at the time of the injured child’s conception? Please provide approximate age, if unknown:</span> {!Client__c.Birth_mother_s_age_at_conception__c}</div>
+  <div class="field-row"><span class="field-label"> How old was the birth father at the time of the injured child’s conception? Please provide approximate age, if unknown: </span> {!Client__c.Birth_father_s_age_at_conception__c}</div>
+
+  <div class="field-row"><span class="field-label"> To the best of your knowledge, did the birth mother use any of the following while pregnant?:</span> {!Client__c.During_pregnancy_did_birth_mother_use__c}</div>
+  <div class="field-row"><span class="field-label">  If yes to Tylenol/acetaminophen how often and when did the birth mother use Tylenol/acetaminophen?:</span> {!Client__c.Pregnancy_Tylenol_acetaminophen_use__c}</div>
+  <div class="field-row"><span class="field-label"> To the best of your knowledge, did the birth mother experience any of the following during pregnancy?:</span>
+    {!Client__c.During_pregnancy_did_mother_experience__c}</div> 
+  <div class="field-row"><span class="field-label"> To the best of your knowledge, has the injured child been assessed for ADHD or ADD?:</span>
+    {!Client__c.IP_assessed_for_ADHD_or_ADD__c}</div> 
+  <div class="field-row"><span class="field-label"> If yes, please identify the date of assessment:</span>
+    {!Client__c.Date_of_assessment__c}</div>
+  <div class="field-row"><span class="field-label"> To the best of your knowledge, is there a family history of ASD or ADHD/ADD?:</span>
+    {!Client__c.Family_History_of_this_Cancer__c}</div>
+  <div class="field-row"><span class="field-label"> If yes, please identify who in the family has been diagnosed with ADHD/ADD or ASD?:</span>
+    {!Client__c.Identify_who_in_the_family_has_diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">  Did the injured child ever consume any of the following baby food brands?:</span> {!Client__c.Product_Type__c}</div>
+  <div class="field-row"><span class="field-label"> Date first exposed:</span> {!Client__c.When_1st_exposed_used__c}</div>
+  <div class="field-row"><span class="field-label"> Date last exposed:</span> {!Client__c.When_last_exposed_used__c}</div>
+  
+  
+  
+  <div class="field-row"><span class="field-label"> Please identify to the best of your recollection any/all products consumed by the injured child during the time identified above. Please provide as much detail as possible with respect to the products:</span> {!Client__c.Product_description_consumption__c}</div>
+  <div class="field-row"><span class="field-label"> Was the injured child’s baby food purchased at the following retailers?:</span> {!Client__c.Type_of_location__c}</div>
+  <div class="field-row"><span class="field-label"> Where did you purchase the product listed above?:</span> {!Client__c.Where_did_you_buy_product__c}</div>
+  <div class="field-row"><span class="field-label"> Do you have any receipts of your baby food purchases?:</span> {!Client__c.Proof_Of_Purchase__c}</div>
+  <div class="field-row"><span class="field-label"> Do you have any baby food left over?:</span> {!Client__c.Do_you_have_any_product_left_over__c}</div>
+  <div class="field-row"><span class="field-label"> Do you have a rewards account for any of the stores where you purchased any of the baby products identified above?:</span> {!Client__c.Rewards_account_for_purchase__c}</div>
+  <div class="field-row"><span class="field-label"> Name of doctor or medical professional who diagnosed the injured child with ASD:</span> {!Client__c.Name_of_Medical_Provider_Doctor__c}</div>
+  <div class="field-row"><span class="field-label"> Facility name:</span> {!Client__c.Where_diagnosed_name__c}</div>
+  <div class="field-row"><span class="field-label"> Address:</span> {!Client__c.Where_diagnosed_address__c}</div>
+  <div class="field-row"><span class="field-label"> Phone number (if known):</span> {!Client__c.Where_diagnosed_phone__c}</div>
+  <div class="field-row"><span class="field-label"> Fax number (if known):</span> N/A</div>
+  <div class="field-row"><span class="field-label"> Treatment type:</span> {!Client__c.Type_of_treatment_received__c}</div>
+  <div class="field-row"><span class="field-label"> Treatment date:</span> {!Client__c.Treatment_Date_s__c}</div>
+  <div class="field-row"><span class="field-label"> Where treated name:</span> {!Client__c.Where_treated_name__c}</div>
+  <div class="field-row"><span class="field-label"> Where treated address:</span> {!Client__c.Where_treated_address__c}</div>
+  <div class="field-row"><span class="field-label"> Where treated phone number:</span> {!Client__c.Where_treated_phone__c}</div>
+  <div class="field-row"><span class="field-label"> Call recording link:</span> {!Client__c.Qualifier_Recording__c}</div>
+    
+    
+</apex:outputPanel>
+
+
+
+  <div class="section-title">NOTES</div>
+  <div class="notes">Notes:
+    {!Client__c.Notes__c}
+  </div>
+</body>
+</html>
+</apex:page>

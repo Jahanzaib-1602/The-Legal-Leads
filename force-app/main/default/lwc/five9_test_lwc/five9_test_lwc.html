@@ -1,0 +1,119 @@
+<!-- <template>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-2"> 
+            <lightning-card title="Add to Five9">
+                <lightning-combobox
+                    class="slds-p-left_medium slds-p-right_medium"
+                    name="progress"
+                    label="List Name"
+                    value={value}
+                    placeholder="Select List Name"
+                    options={options}
+                    onchange={handleChange1} >
+                </lightning-combobox>
+                <h1>hello</h1>
+                <br></br>
+                <lightning-button class="slds-p-left_medium slds-p-right_medium" label="Submit" variant="brand" onclick={handleSubmit}></lightning-button>
+            </lightning-card>
+        </div>
+
+        <div class="slds-col slds-size_1-of-2">
+            <div class="slds-p-left_medium slds-p-right_medium">
+                <lightning-card title="Remove from Five9">
+                    <lightning-combobox
+                        class="slds-p-left_medium slds-p-right_medium"
+                        name="removeProgress"
+                        label="Remove List"
+                        value={removeValue}
+                        placeholder="Select List to Remove"
+                        options={removeOptions}
+                        onchange={handleRemoveChange} >
+                    </lightning-combobox>
+                    <br></br>
+                    <lightning-button class="slds-p-left_medium slds-p-right_medium" label="Submit" variant="brand" onclick={handleSubmit1}></lightning-button>
+                </lightning-card>
+            </div>
+        </div>
+    </div>
+
+    <div if:true={showModal} class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">Five9 List Update</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                Your request has been submitted successfully. We will notify you once the list is updated.
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button label="Close" onclick={closeModal}></lightning-button>
+            </footer>
+        </div>
+    </div>
+    <div if:true={showModal} class="slds-backdrop slds-backdrop_open"></div>
+
+</template> -->
+
+
+<template>
+    <div class="slds-grid slds-wrap">
+        <!-- Add to Five9 Section -->
+        <div class="slds-col slds-size_1-of-2"> 
+            <lightning-card title="Add to Five9">
+                <div class="slds-p-horizontal_medium">
+                    <lightning-combobox
+                        name="salesforceList"
+                        label="Salesforce List"
+                        value={value}
+                        placeholder="Select Salesforce List"
+                        options={options}
+                        onchange={handleChange1}>
+                    </lightning-combobox>
+                    <lightning-combobox
+                        name="five9List"
+                        label="Five9 List"
+                        value={five9Value}
+                        placeholder="Select Five9 List"
+                        options={five9Options}
+                        onchange={handleFive9Change}>
+                    </lightning-combobox>
+                    <br></br>
+                    <lightning-button label="Submit" variant="brand" onclick={handleSubmit}></lightning-button>
+                </div>
+            </lightning-card>
+        </div>
+
+        <!-- Remove from Five9 Section -->
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-card title="Remove from Five9">
+                <div class="slds-p-horizontal_medium">
+                    <lightning-combobox
+                        name="removeFive9List"
+                        label="Remove from Five9 List"
+                        value={removeValue}
+                        placeholder="Select List to Remove"
+                        options={removeOptions}
+                        onchange={handleRemoveChange}>
+                    </lightning-combobox>
+                    <br></br>
+                    <lightning-button label="Submit" variant="brand" onclick={handleSubmit1}></lightning-button>
+                </div>
+            </lightning-card>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div if:true={showModal} class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">Five9 List Update</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                Your request has been submitted successfully. We will notify you once the list is updated.
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button label="Close" onclick={closeModal}></lightning-button>
+            </footer>
+        </div>
+    </div>
+    <div if:true={showModal} class="slds-backdrop slds-backdrop_open"></div>
+</template>

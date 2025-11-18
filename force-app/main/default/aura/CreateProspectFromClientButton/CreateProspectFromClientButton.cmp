@@ -1,0 +1,96 @@
+<aura:component
+    implements="force:appHostable,force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes"
+    access="global" controller="CreateLeadFromClientController">
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="Loader" type="Boolean" default="False" />
+    <aura:attribute name="Show" type="Boolean" default="False" />
+    <aura:attribute name="SelectPicklist" type="Boolean" default="False" />
+    <aura:attribute name="lead" type="String" />
+    <aura:attribute name="Name" type="String" />
+    <aura:attribute name="campaignType" type="String" />
+    <aura:attribute name="picklistValues" type="Object[]" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:html tag="style">
+        .slds-modal__container{
+        width: auto
+        height : auto;
+        }
+        .modal-body{
+        height : 352px !important;
+        max-height: 502px !important;
+        }
+    </aura:html>
+
+
+
+
+    <aura:if isTrue="{!v.SelectPicklist}">
+        <!-- <div class="slds-container_small"> -->
+                <!-- <div class="slds-modal__container"> -->
+                    <header class="slds-modal__header">
+                        <h2 data-id="title" class="slds-text-heading_medium slds-hyphenate">Select campaign type</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                        <lightning:select name="campaignType" label="Campaign Type" required="true"
+                            value="{!v.campaignType}" onchange="{!c.handleCampaignTypeChange}">
+                            <aura:iteration items="{!v.picklistValues}" var="type">
+                                <option value="{!type}">{!type}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning:button onclick="{!c.createProspect}">Create Prospect</lightning:button>
+                    </footer>
+                <!-- </div> -->
+            <!-- </section> -->
+            <!-- <div class="slds-backdrop slds-backdrop_open"></div> -->
+        <!-- </div> -->
+        <!-- <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="dialog-heading-01" class="slds-text-heading_medium">Select campaign type</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+            <lightning:select name="campaignType" label="Campaign Type" required="true" value="{!v.campaignType}" onchange="{!c.handleCampaignTypeChange}">
+                <aura:iteration items="{!v.picklistValues}" var="type">
+                    <option value="{!type}">{!type}</option>
+                </aura:iteration>
+            </lightning:select>
+                </div>
+            <footer class="slds-modal__footer">
+                <lightning:button onclick="{!c.createProspect}">Create Prospect</lightning:button>
+            </footer>
+        
+    </div> -->
+    </aura:if>
+
+    <aura:if isTrue="{!v.Loader}">
+        <div class="slds-align_absolute-center" style="padding-top:175px">
+            <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_inline slds-spinner_brand">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+
+    <aura:if isTrue="{!v.Show}">
+        <div class="slds-align_absolute-left" style="padding-top:100px">
+            <div class="slds-text-heading_medium">The Prospect "{!v.Name}" has been successfully created.</div>
+        </div>
+        <br />
+        <div class="slds-align_absolute-left">
+            <br />
+            <div class="slds-align_absolute-left">
+                <div class="slds-text-heading_medium">Prospect:
+                    <span style="margin-left:2%">
+                        <a href="{!v.lead}" target="_blank">
+                            <ui:outputText class="slds-text-heading_medium" value="{!v.Name}" />
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+
+</aura:component>

@@ -1,0 +1,5 @@
+<apex:page standardController="Lead" extensions="ValidateDuplicateLead" action="{!getWalker}">
+<apex:form >
+<apex:inputHidden value="{!lead.Id}"/>
+</apex:form>
+</apex:page>

@@ -1,0 +1,102 @@
+@isTest
+public class WalkerAllAPITest
+{
+    
+    private class Mock implements HttpCalloutMock
+    {
+        public HTTPResponse respond(HTTPRequest request)
+        {
+            HTTPResponse res = new HTTPResponse();
+            res.setStatusCode(200);
+            res.setBody('{"success": true,"intakeId": "a042E00001DPi1SQAT"}');
+            return res;
+        }
+    }
+    
+    private class Mock1 implements HttpCalloutMock
+    {
+        public HTTPResponse respond(HTTPRequest request)
+        {
+            HTTPResponse res = new HTTPResponse();
+            res.setStatusCode(201);
+            res.setBody('{"success": true,"intakeId": "a042E00001DPi1SQAT"}');
+            return res;
+        }
+    }
+    
+    private class Mock2 implements HttpCalloutMock
+    {
+        public HTTPResponse respond(HTTPRequest request)
+        {
+            HTTPResponse res = new HTTPResponse();
+            return res;
+        }
+    }
+    
+    private class Mock3 implements HttpCalloutMock
+    {
+        public HTTPResponse respond(HTTPRequest request)
+        {
+            HTTPResponse res = new HTTPResponse();
+            res.setBody('{"title": "Improper phone Format","detail": "Format needs to be either 11 digits starting with 1 or 10 digits not starting with 1. Example: 15554447777 or 5554447777"}');
+            return res;
+        }
+    }
+    
+    
+    @testSetup
+    public static void setup()
+    {
+        Client__c newClient = new Client__c();
+        newClient.Name = 'Test zClient';
+        newClient.First_Visit__c = Datetime.now();
+        newClient.Most_Recent_Visit__c = Datetime.now();
+        newClient.Average_Time_Spent_Minutes__c = 60;
+        newClient.First_Page_Visited__c = 'yes';
+        newClient.Days_Visited__c = 10;
+        newClient.Verification_ID__c = '123';
+        newClient.Verification_ID_2__c = '456';
+       	newClient.PLM_IP_Address__c = '127.06.56.7';
+        newClient.Type_of_Legal_Problem__c = 'Auto Accident Injury';
+        newClient.Zip_Code__c = '31500';
+        newClient.Phone__c = '123456789';
+        newClient.Email__c = 'test@test.com';
+        newClient.Notes__c = 'Test Note';
+        newClient.Verification_ID__c = 'https://cert.trustedform.com';
+        newClient.Walker_Ping_Response__c = '{"price":"0","lead_id":"21251507","status":"Matched"}';
+        insert newClient;
+    }
+    
+    
+    @isTest
+    public static void case1()
+    {
+        Client__c currentClient = [Select Id from Client__c where name = 'Test zClient'];
+        
+        List<id> ids1 = new List<id>();
+        ids1.add(currentClient.Id);
+        
+        Test.startTest();
+        Test.setMock(HttpCalloutMock.class, new Mock());
+        WalkerMVAPost.WalkerMVA(ids1);
+        
+        Test.stopTest();
+    }
+    
+    @isTest
+    public static void case2()
+    {
+        Client__c currentClient = [Select Id from Client__c where name = 'Test zClient'];
+        currentClient.Name ='';
+        update currentClient;
+        List<id> ids2 = new List<id>();
+        ids2.add(currentClient.Id);
+        
+        Test.startTest();
+        Test.setMock(HttpCalloutMock.class, new Mock1());
+        WalkerMVAPost.WalkerMVA(ids2);
+        
+        Test.stopTest();
+    }
+    
+}

@@ -1,0 +1,121 @@
+<apex:page controller="IntakePdfAdwireCatheterContrller" renderAs="pdf">
+    <html>
+        <head>
+            <body>
+                CATHETER APP <br/>
+                
+
+<br/><br/>CONTACT INFORMATION<br/>
+                
+<br/>Name: <apex:outputField value="{!clientRecord.Name}"/> 
+                
+<br/>Date of birth: <apex:outputField value="{!clientRecord.Birth_Date__c}"/>
+                
+<br/>SSN: <apex:outputField value="{!clientRecord.Social_Security__c}"/> 
+                
+<br/>Birth City: <apex:outputField value="{!clientRecord.Birth_city__c}"/>
+
+<br/>Birth State: <apex:outputField value="{!clientRecord.Birth_state__c}"/>
+
+<br/>Phone: <apex:outputField value="{!clientRecord.Phone__c}"/>
+
+<br/>Email: <apex:outputField value="{!clientRecord.Email__c}"/>
+
+<br/>Address: <apex:outputField value="{!clientRecord.Street__c}"/>
+
+               <apex:outputField value="{!clientRecord.City__c}"/>, <apex:outputField value="{!clientRecord.State__c}"/> <apex:outputField value="{!clientRecord.Zip_Code__c}"/>
+          
+<br/>If married, name of spouse: <apex:outputField value="{!clientRecord.Spouses_Name__c}"/>             
+                
+<br/>Best Contact Time: <apex:outputField value="{!clientRecord.Best_Contact_Time__c}"/>
+
+<br/>Best Contact Method: <apex:outputField value="{!clientRecord.Best_Contact_Method__c}"/>    
+                
+<br/>Emergency Contact Name: <apex:outputField value="{!clientRecord.Emergency_contact_name__c}"/>
+
+<br/>Emergency Contact Phone: <apex:outputField value="{!clientRecord.Emergency_contact_phone__c}"/>                
+                
+                
+                
+<br/>  <br/>  LEAD INFORMATION <br/>  <br/>   
+                
+Calling for: <apex:outputField value="{!clientRecord.Calling_for_yourself_or_someone_else__c}"/>                
+
+<br/>Name of claimant (if calling for someone else): <apex:outputField value="{!clientRecord.Name_of_Claimant_if_calling_for_someone__c}"/>                
+
+<br/>Relationship to the Injured Party: <apex:outputField value="{!clientRecord.Relationship_to_that_person__c}"/>
+
+<br/>Representative date of birth: <apex:outputField value="{!clientRecord.DOB_Of_Caller__c}"/>
+
+<br/>Do you have the legal authority to make a claim on behalf of the injured party?:<apex:outputField value="{!clientRecord.Appointed_by_court_as_IP_s_rep__c}"/>
+
+<br/>Deceased: <apex:outputField value="{!clientRecord.Deceased__c}"/>
+
+<br/>Date Deceased: <apex:outputField value="{!clientRecord.Date_Deceased__c}"/>
+
+<br/>Cause of death on death certificate?: <apex:outputField value="{!clientRecord.Cause_of_Death__c}"/>
+
+
+
+
+<br/><br/>INTAKE<br/>
+
+<br/>Are you already represented by another law firm for this specific issue?: No
+
+<br/>Did you or your loved one have a port-a-cath implanted for the administration of medication, nutrition, or blood transfusions?: Yes
+
+<br/>Was the “Port” implanted in your chest?: Yes 
+
+<br/>Description of ailment that required port-a-cath implantation:<apex:outputField value="{!clientRecord.Reason_for_implant__c}"/>
+
+<br/>Do you know what type of catheter or port was implanted?: <apex:outputField value="{!clientRecord.Type_of_implant__c}"/>
+
+<br/>Date of implant: <apex:outputField value="{!clientRecord.Date_received_Implant__c}"/>
+
+<br/>How long after implant was injury diagnosed?: Greater than 2 months
+
+<br/>Physician who implanted the catheter/implanted port?: <apex:outputField value="{!clientRecord.Name_of_Medical_Provider_Doctor__c}"/>
+
+<br/>Implant Hospital Name: <apex:outputField value="{!clientRecord.Implant_Hospital_Name__c}"/>
+
+<br/>Implant Hospital Phone: <apex:outputField value="{!clientRecord.Implant_Hospital_Phone__c}"/>
+
+<br/>Implant Hospital Address: <apex:outputField value="{!clientRecord.Implant_Hospital_Address__c}"/>
+
+<br/>Did the catheter or implanted port cause one of the following injury: <apex:outputField value="{!clientRecord.Implant_injury__c}"/>
+
+<br/>Did you or your loved one experience any of the following complications?: <apex:outputField value="{!clientRecord.Complications_due_to_implant__c}"/>
+
+<br/>Was there a removal surgery of the port ?:<apex:outputField value="{!clientRecord.Was_there_a_removal_surgery__c}"/>
+                
+<br/>Date diagnosed or injury date: <apex:outputField value="{!clientRecord.Date_Diagnosed_Injury_Date__c}"/>
+
+<br/>Where diagnosed name: <apex:outputField value="{!clientRecord.Where_diagnosed_name__c}"/>
+
+<br/>Where diagnosed address:  <apex:outputField value="{!clientRecord.Where_diagnosed_address__c}"/>
+
+<br/>Where diagnosed phone: <apex:outputField value="{!clientRecord.Where_diagnosed_phone__c}"/> 
+
+<br/>What treatment did you receive for the injuries described above?: <apex:outputField value="{!clientRecord.Description_of_Treatment_Received__c}"/>
+
+<br/>Name of doctor who treated injured party: <apex:outputField value="{!clientRecord.Name_of_doctor_who_treated_IP__c}"/>
+
+<br/>Treatment date: <apex:outputField value="{!clientRecord.Treatment_Date_s__c}"/>
+
+<br/>Where treated name: <apex:outputField value="{!clientRecord.Where_treated_name__c}"/>
+
+<br/>Where treated address: <apex:outputField value="{!clientRecord.Where_treated_address__c}"/>
+
+<br/>Where treated phone: <apex:outputField value="{!clientRecord.Where_treated_phone__c}"/>
+
+<br/>How long were you hospitalized for?: <apex:outputField value="{!clientRecord.How_long_were_you_hospitalized_for__c}"/>
+
+<br/>When did you first gain knowledge of the connection between your injury and the defective design of the catheter?: <apex:outputField value="{!clientRecord.When_did_you_know_causes_cancer__c}"/>
+
+<!-- <br/>Call recording link:  <apex:outputField value="{!clientRecord.Qualifier_Recording__c}"/> -->
+
+<br/>Do you have any additional case notes that you would like to share with the law firm? :<apex:outputField value="{!clientRecord.Notes__c}"/>
+            </body>
+        </head>
+    </html>
+</apex:page>

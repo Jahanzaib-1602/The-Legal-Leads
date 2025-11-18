@@ -1,0 +1,269 @@
+.chevron-container {
+  gap: 10px;
+}
+
+.chevron {
+  position: relative;
+  padding: 10px 20px;
+  color: black;
+  /* border: 2px solid #aaa; */
+  background-color: white;
+  clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 5% 50%);
+  text-align: center;
+  min-width: 100px;
+  font-weight: bold;
+}
+
+.custom-button {
+  background-color: #1e90ff;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.custom-button:disabled {
+  background-color: #d3d3d3;
+  cursor: not-allowed;
+}
+.dark-grey {
+  background-color: #5a5a5a;
+}
+.custom-modal-header {
+  background-color: #1e90ff;
+  color: white;
+  border-top-left-radius: 0.25rem;
+  border-top-right-radius: 0.25rem;
+  padding: 1rem;
+}
+
+.check-list {
+  margin-top: 1rem;
+  background-color: #f4f6f9;
+  padding: 1rem;
+  border-radius: 0.25rem;
+}
+.sticky-container {
+  position: fixed;
+  /* top: 200px; */
+  width: 100%;
+  z-index: 1;
+  background: white;
+}
+
+/* .sticky-mini-bar {
+  position: fixed;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 998;
+  padding: 8px 20px;
+} */
+
+/* Progress Bar Styles NEW*/
+/* .step-block {
+  text-align: center;
+  transition: background-color 0.3s;
+  margin-bottom: 0.5rem;
+  flex: 1;
+  min-width: 0;
+} */
+
+.step-block {
+  text-align: center;
+  transition: background-color 0.3s;
+  margin-bottom: 0.5rem;
+  flex: 1 1 0;
+  min-width: 120px;
+  max-width: 180px;
+  min-height: 48px;
+  height: 60px; /* Ensures all blocks are the same height */
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: normal; /* Allow text to wrap */
+  word-break: break-word; /* Break long words if needed */
+  overflow: visible;
+}
+
+.message-log {
+  background-color: #f3f3f3;
+  border-radius: 4px;
+}
+
+.action-button,
+.mini-action-button {
+  min-width: 150px;
+}
+
+.sticky-mini-bar {
+  position: fixed;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 8px 20px;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.sticky-mini-bar--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mini-step {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.progress-backdrop {
+  background: #f9f9f9;
+  border-radius: 8px;
+  /* Remove max-width and margin: auto for full width or control with SLDS grid if needed */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.endless-scroll-log {
+  height: 300px; /* or any height you prefer */
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 4px;
+  padding-right: 8px;
+  scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+.progress-container .slds-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  /* flex-wrap: nowrap;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%; */
+}
+
+.button-group-wrapper {
+  position: relative;
+  display: inline-block;
+  min-height: 32px; /* Match button height */
+  width: 100%;
+}
+
+
+.overlay-text {
+  font-weight: 500;
+  /* No left margin needed with space-around */
+  flex: 1; /* Allow text to take available space */
+  text-align: left; /* Align text to the left */
+  padding-left: 8px; /* Small padding instead of margin */
+  color: white;
+}
+
+
+.split-button-group {
+  display: flex;
+  width: 100%;
+}
+
+.right-group-start {
+  margin-left: auto;
+}
+
+/* Flag color classes */
+/* Updated Flag Icon Styles using SLDS CSS Custom Properties */
+.flag-icon-green {
+  --slds-c-icon-color-foreground: #2e844a !important;
+  --slds-c-icon-color-foreground-default: #2e844a !important;
+}
+
+.flag-icon-red {
+  --slds-c-icon-color-foreground: #c23934 !important;
+  --slds-c-icon-color-foreground-default: #c23934 !important;
+}
+
+.flag-icon-yellow {
+  --slds-c-icon-color-foreground: #f2b632 !important;
+  --slds-c-icon-color-foreground-default: #f2b632 !important;
+}
+
+.flag-icon-grey {
+  --slds-c-icon-color-foreground: #706e6b !important;
+  --slds-c-icon-color-foreground-default: #706e6b !important;
+}
+
+/* Flag message text styling remains the same */
+.flag-message {
+  font-weight: 500;
+}
+
+.flag-message.success-flag {
+  color: #2e844a;
+}
+
+.flag-message.error-flag {
+  color: #c23934;
+}
+
+.flag-message.warning-flag {
+  color: #f2b632;
+}
+
+.flag-message.neutral-flag {
+  color: #706e6b;
+}
+
+/* for placing the buttons on the right side of the progress bar */
+.right-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.right-buttons lightning-button {
+
+    margin-left: 0.5rem;
+}
+/* for spinner container */
+.spinner-overlay-full {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(141, 141, 141, 0.8); /* semi-transparent */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.spinner-overlay-full .overlay-text {
+    margin-top: 0.5rem;
+    font-weight: 500;
+    color: white;
+}
+
+.spinner-overlay-full ~ .slds-col lightning-button:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+.slds-m-top_medium.spinner-active lightning-button {
+    pointer-events: none; /* disable clicking */
+    box-shadow: none !important; /* remove SLDS focus outline */
+}

@@ -1,0 +1,302 @@
+<apex:page renderAs="pdf" 
+    standardController="Client__c"
+    extensions="BPClientPDFController"
+    showHeader="false" 
+    applyHtmlTag="false" 
+    applyBodyTag="false"
+>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Case Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #000;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 15px;
+    }
+    .logo {
+      max-width: 250px;
+      margin-bottom: 15px;
+    }
+    .section-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      background-color: #f2f2f2;
+      padding: 8px;
+      margin: 20px 0 15px;
+      border: 1px solid #ddd;
+    }
+    .field-row {
+      margin: 8px 0;
+    }
+    .field-label {
+      font-weight: bold;
+      display: inline-block;
+      min-width: 240px;
+    }
+    .notes {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 20px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>{!Client__c.Name}</h1>
+    <h2>
+  <apex:outputText value="{!IF(IsAsbestos, 'Asbestos Lung Cancer', Client__c.Campaign_Type__c)}" />
+  INTAKE
+</h2>
+
+  </div>
+
+  <div class="section-title">CONTACT INFORMATION</div>
+  <div class="field-row"><span class="field-label">Name:</span> {!Client__c.Name}</div>
+  <div class="field-row"><span class="field-label">Gender:</span> {!Client__c.Gender__c}</div>
+  <div class="field-row"><span class="field-label">Phone:</span> {!Client__c.Phone__c}</div>
+  <div class="field-row"><span class="field-label">Email:</span> {!Client__c.Email__c}</div>
+  <div class="field-row"><span class="field-label">Date of Birth:</span> {!Client__c.Birth_Date__c}</div>
+  <div class="field-row"><span class="field-label">Age at Signup:</span> {!Client__c.Age_at_Signup__c}</div>
+  <div class="field-row"><span class="field-label">Address:</span>
+    {!Client__c.Street__c}, {!Client__c.City__c}, {!Client__c.State__c}, {!Client__c.Zip_Code__c}, US
+  </div>
+  <div class="field-row"><span class="field-label">Best Contact Time:</span> {!Client__c.Best_Contact_Time__c}</div>
+  <div class="field-row"><span class="field-label">Best Contact Method:</span> {!Client__c.Best_Contact_Method__c}</div>
+  <div class="field-row"><span class="field-label">Emergency Contact:</span>
+    {!Client__c.Emergency_contact_name__c} ({!Client__c.Emergency_contact_relationship__c}), 
+    {!Client__c.Emergency_contact_phone__c}
+  </div>
+
+  <div class="section-title">LEAD INFORMATION</div>
+  <div class="field-row"><span class="field-label">Are you calling for yourself or on behalf of the injured party:</span>
+    {!Client__c.Calling_for_yourself_or_someone_else__c}</div>
+  <div class="field-row"><span class="field-label">If calling for someone else, name of claimant:</span>
+    {!Client__c.Name_of_Claimant_if_calling_for_someone__c}</div>
+  <div class="field-row"><span class="field-label">Relationship to the person you are calling for:</span>
+    {!Client__c.Relationship_to_that_person__c}</div>
+  <div class="field-row"><span class="field-label">Do you have documented authority to speak on behalf of the injured party?:</span>
+    {!Client__c.Copy_of_court_docs_appointing_your_rep__c}</div>
+  <div class="field-row"><span class="field-label">Deceased:</span> {!Client__c.Deceased__c}</div>
+  <div class="field-row"><span class="field-label">Relationship to deceased:</span>
+    {!Client__c.Relationship_to_the_Deceased__c}</div>
+  <div class="field-row"><span class="field-label">Date Deceased:</span> {!Client__c.Date_Deceased__c}</div>
+  <div class="field-row"><span class="field-label">State Deceased:</span> {!Client__c.Deceased_State__c}</div>
+  
+  
+  
+  
+
+  <div class="section-title">INTAKE</div>
+  
+  <!--For Talcum Campaign-->
+  <apex:outputPanel rendered="{!IsTalcum}">
+  <div class="field-row"><span class="field-label">Are you already with an attorney?:</span> No</div>
+  <div class="field-row"><span class="field-label">Did you or a loved one use the following brands of Talcum Powder?:</span> {!Client__c.Product_Type__c}</div>
+  <div class="field-row"><span class="field-label">States where the claimant used product:</span> {!Client__c.State_Injured__c}</div>
+  <div class="field-row"><span class="field-label">Is the injured party still using the Talcum Powder?:</span> {!Client__c.Is_IP_still_using_product__c}</div>
+  <div class="field-row"><span class="field-label">Approximately, when did the injured party start using Talcum Powder?:
+  </span> {!Client__c.When_1st_exposed_used__c}</div>
+  <div class="field-row"><span class="field-label">Approximately, when did the injured party stop using Talcum Powder?:</span>
+    {!Client__c.When_last_exposed_used__c}</div>
+  <div class="field-row"><span class="field-label">Where did claimant apply the product:</span>
+    {!Client__c.Where_did_you_apply__c}</div>
+  <div class="field-row"><span class="field-label">Where did claimant purchase the product:</span>
+    {!Client__c.Where_did_you_buy_product__c}</div>
+  <div class="field-row"><span class="field-label">Payment type:</span>{!Client__c.Payment_Type__c}</div>
+  <div class="field-row"><span class="field-label">How often did claimant use the product:</span>
+    {!Client__c.How_often_did_you_use_this_product__c}</div>
+  <div class="field-row"><span class="field-label">Is the injured party diagnosis the first diagnosis or spread from a prior diagnosis?:</span>
+    {!Client__c.First_diagnosis_or_spread_from_prior_dx__c}</div>
+  <div class="field-row"><span class="field-label">What cancer was the injured party diagnosed with primarily?:</span> {!Client__c.Diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">Approximately, when was the injured party diagnosed with cancer:</span> {!Client__c.Date_Diagnosed_Injury_Date__c}</div>
+  <div class="field-row"><span class="field-label">Claimant age at time of diagnosis:</span>
+    {!Client__c.Age_at_Diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">Where diagnosed name:</span>
+    {!Client__c.Where_diagnosed_name__c}</div>
+  <div class="field-row"><span class="field-label">Where diagnosed address:</span>
+    {!Client__c.Where_diagnosed_address__c}</div>
+  <div class="field-row"><span class="field-label">Injured party physician name:</span>
+    {!Client__c.Name_of_Medical_Provider_Doctor__c}</div>
+  <div class="field-row"><span class="field-label">Were the doctors able to provide treatment options?:</span>
+    {!Client__c.Drs_able_to_provide_treatment_options__c}</div>
+  <div class="field-row"><span class="field-label">Did the PC reject treatment?:</span> {!Client__c.Did_injured_party_reject_treatment__c}</div>
+  <div class="field-row"><span class="field-label">Treatment type:</span>
+    {!Client__c.Type_of_treatment_received__c}</div>
+  <div class="field-row"><span class="field-label">Treatment date:</span>
+    {!Client__c.Treatment_Date_s__c}</div>
+  <div class="field-row"><span class="field-label">Where treated name:</span>
+    {!Client__c.Where_treated_name__c}</div>
+  <div class="field-row"><span class="field-label">Where treated address:</span>
+    {!Client__c.Where_treated_address__c}</div>
+</apex:outputPanel>
+
+
+
+
+<!--For ROUNDUP CAMPAIGN-->
+<apex:outputPanel rendered="{!IsRoundup}">
+  <div class="field-row"><span class="field-label">Is another attorney representing you in regards to this matter?:</span> No</div>
+  <div class="field-row"><span class="field-label">Product type:</span> {!Client__c.Product_Type__c}</div>
+  <div class="field-row"><span class="field-label">Was Roundup used within or outside of the U.S.?:</span> Within the United States</div>
+  <div class="field-row"><span class="field-label">Diagnosis:</span>{!Client__c.Diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">Did you personally handle Roundup?:</span>
+    {!Client__c.Personally_prepare_handle_product__c}</div>
+  <div class="field-row"><span class="field-label">Did the injured party use (or exposed) Roundup for residential, commercial, or farming purposes?:</span>
+    {!Client__c.Usage_Type__c}</div>
+  <div class="field-row"><span class="field-label">Time length of product application:</span> {!Client__c.How_long_did_each_application_take__c}</div>
+  <div class="field-row"><span class="field-label">When first exposed:</span> {!Client__c.When_1st_exposed_used__c}</div>
+  <div class="field-row"><span class="field-label">When last exposed:</span>
+    {!Client__c.When_last_exposed_used__c}</div>
+  <div class="field-row"><span class="field-label">How long after the first use of Roundup was the injured party diagnosed?:</span>
+    {!Client__c.Diagnosed_how_long_after_first_use__c}</div>
+  <div class="field-row"><span class="field-label">How long did the injured party use Roundup?:</span>
+    {!Client__c.How_long_did_IP_use_product__c}</div>
+  <div class="field-row"><span class="field-label">How many times per year is or was the injured party using Roundup?:</span>
+    {!Client__c.How_many_times_per_year_used__c}</div>
+  <div class="field-row"><span class="field-label">Where were you exposed:</span>
+    {!Client__c.Exposed_at_home_work_or_both__c}</div>
+  <div class="field-row"><span class="field-label">In what state was the injured party first used Roundup?:</span> {!Client__c.State_Injured__c}</div>
+  <div class="field-row"><span class="field-label">Other states where Roundup was used:</span>
+    {!Client__c.Did_you_use_product_in_any_other_states__c}</div>
+  <div class="field-row"><span class="field-label">Where did you purchase Roundup:</span>
+    {!Client__c.Where_did_you_buy_product__c}</div>
+  <div class="field-row"><span class="field-label">Approximately, when was the injured party diagnosed?:</span>
+    {!Client__c.Date_Diagnosed_Injury_Date__c}</div>
+  <div class="field-row"><span class="field-label">Injured party physician name:</span>
+    {!Client__c.Name_of_Medical_Provider_Doctor__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed name:</span>
+    {!Client__c.Where_diagnosed_name__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed address:</span>
+    {!Client__c.Where_diagnosed_address__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed phone:</span>
+    {!Client__c.Where_diagnosed_phone__c}</div>
+    <div class="field-row"><span class="field-label">Did the injured party receive treatment?:</span>
+    {!Client__c.Received_Treatment__c}</div>
+    <div class="field-row"><span class="field-label">Treatment date:</span>
+    {!Client__c.Treatment_Date_s__c}</div>
+    <div class="field-row"><span class="field-label">Medical treatment:</span>
+    {!Client__c.Type_of_treatment_received__c}</div>
+    <div class="field-row"><span class="field-label">Where treated name:</span>
+    {!Client__c.Where_treated_name__c}</div>
+    <div class="field-row"><span class="field-label">Where treated address:</span>
+    {!Client__c.Where_treated_address__c}</div>
+    <div class="field-row"><span class="field-label">Where treated phone:</span>
+    {!Client__c.Where_treated_phone__c}</div>
+    <div class="field-row"><span class="field-label">Call recording link:</span>
+    {!Client__c.Qualifier_Recording__c}</div>
+</apex:outputPanel>
+
+
+<!--For Depo CAMPAIGN-->
+<apex:outputPanel rendered="{!IsDepoBirthControl}">
+  <div class="field-row"><span class="field-label">Are you currently being represented?:</span> No</div>
+  <div class="field-row"><span class="field-label">Was the injured party prescribed any of the following injectable birth control medications?:</span> {!Client__c.Product_Type__c}</div>
+  <div class="field-row"><span class="field-label">Where was the injured party prescribed the medication?:</span> {!Client__c.Prescribing_Location_Name__c}, {!Client__c.Prescribing_Location_Address__c}</div>
+  <div class="field-row"><span class="field-label">Name of physician who prescribed you the medication:</span>{!Client__c.Prescribing_Physician_Name__c}</div>
+  <div class="field-row"><span class="field-label">Where did the injured party get the Depo shot(s):</span> {!Client__c.Initial_Exposure_Location__c}</div>
+  
+  <div class="field-row"><span class="field-label">Approximately, what date did the injured party first use the product?:</span> {!Client__c.When_1st_exposed_used__c}</div>
+  <div class="field-row"><span class="field-label">Approximately, what date did the injured party last use the product?:</span>
+    {!Client__c.When_last_exposed_used__c}</div>
+  <div class="field-row"><span class="field-label">Diagnosis:</span>
+    {!Client__c.Diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">Date of diagnosis:</span>
+    {!Client__c.Date_Diagnosed_Injury_Date__c}</div>
+  <div class="field-row"><span class="field-label">Age at diagnosis:</span>
+    {!Client__c.Age_at_Diagnosis__c}</div>
+    <div class="field-row"><span class="field-label">Injured party physician name:</span>
+    {!Client__c.Name_of_Medical_Provider_Doctor__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed name:</span>
+    {!Client__c.Where_diagnosed_name__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed address:</span>
+    {!Client__c.Where_diagnosed_address__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed phone:</span>
+    {!Client__c.Where_diagnosed_phone__c}</div>
+    <div class="field-row"><span class="field-label">Type of treatment received:</span>
+    {!Client__c.Type_of_treatment_received__c}</div>
+    <div class="field-row"><span class="field-label">Treatment date:</span>
+    {!Client__c.Treatment_Date_s__c}</div>
+    <div class="field-row"><span class="field-label">Where treated name:</span>
+    {!Client__c.Where_treated_name__c}</div>
+    <div class="field-row"><span class="field-label">Where treated address:</span>
+    {!Client__c.Where_treated_address__c}</div>
+    <div class="field-row"><span class="field-label">Where treated phone:</span>
+    {!Client__c.Where_treated_phone__c}</div>
+    <div class="field-row"><span class="field-label">Call recording link:</span>
+    {!Client__c.Qualifier_Recording__c}</div>
+</apex:outputPanel>
+
+
+    <!--For Asbestos CAMPAIGN-->
+<apex:outputPanel rendered="{!IsAsbestos}">
+  <div class="field-row"><span class="field-label">Is another attorney representing you in regards to this matter?:</span> No</div>
+  <div class="field-row"><span class="field-label">Did the claimant serve in the military?:</span> {!Client__c.Served_in_Military__c}</div>
+  <div class="field-row"><span class="field-label">Has the injured party lived in Louisiana, California, Tennessee, or Kentucky for more than a year before sign-up?:</span>No</div>
+  <div class="field-row"><span class="field-label">Before 1978, was the injured individual employed in one of the following occupations for 5 or more years?:</span>{!Client__c.Job_Type__c}</div>
+  <div class="field-row"><span class="field-label">Name of company:</span> {!Client__c.Name_of_Company__c}</div>
+  
+  <div class="field-row"><span class="field-label">How long were you employed?:</span> {!Client__c.How_long_were_you_employed__c}</div>
+  <div class="field-row"><span class="field-label">Name of secondary company:</span>
+    {!Client__c.Secondary_company_name__c}</div>
+  <div class="field-row"><span class="field-label">How long were you employed?:</span>
+    {!Client__c.How_long_were_you_employed_at_company_2__c}</div>
+  <div class="field-row"><span class="field-label">Cancer type/injury:</span>
+    {!Client__c.Diagnosis__c}</div>
+  <div class="field-row"><span class="field-label">When first exposed:</span>
+    {!Client__c.When_1st_exposed_used__c}</div>
+    <div class="field-row"><span class="field-label">When last exposed:</span>
+    {!Client__c.When_last_exposed_used__c}</div>
+    <div class="field-row"><span class="field-label">Date diagnosed:</span>
+    {!Client__c.Date_Diagnosed_Injury_Date__c}</div>
+    <div class="field-row"><span class="field-label">Has the injured individual had one of the following medical tests to confirm diagnosis?:</span>
+    {!Client__c.Any_medical_test_s_to_confirm_dx__c}</div>
+    <div class="field-row"><span class="field-label">Which type of doctors were involved with the injured individual treatment?:</span>
+    {!Client__c.Type_of_Dr_involved_with_treatment__c}</div>
+    <div class="field-row"><span class="field-label">Physician name of the injured individual:</span>
+    {!Client__c.Name_of_Medical_Provider_Doctor__c}</div>
+    
+    
+    
+    <div class="field-row"><span class="field-label">Where diagnosed name:</span>
+    {!Client__c.Where_diagnosed_name__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed address:</span>
+    {!Client__c.Where_diagnosed_address__c}</div>
+    <div class="field-row"><span class="field-label">Where diagnosed phone:</span>
+    {!Client__c.Where_diagnosed_phone__c}</div>
+    <div class="field-row"><span class="field-label">Type of treatment:</span>
+    {!Client__c.Type_of_treatment_received__c}</div>
+    <div class="field-row"><span class="field-label">Treatment date:</span>
+    {!Client__c.Treatment_Date_s__c}</div>
+    <div class="field-row"><span class="field-label">Where treated name:</span>
+    {!Client__c.Where_treated_name__c}</div>
+    <div class="field-row"><span class="field-label">Where treated address:</span>
+    {!Client__c.Where_treated_address__c}</div>
+    <div class="field-row"><span class="field-label">Where treated phone:</span>
+    {!Client__c.Where_treated_phone__c}</div>
+    <div class="field-row"><span class="field-label">Call recording link:</span>
+    {!Client__c.Qualifier_Recording__c}</div>
+</apex:outputPanel>
+
+
+
+  <div class="section-title">NOTES</div>
+  <div class="notes">
+    {!Client__c.Notes__c}
+  </div>
+</body>
+</html>
+</apex:page>

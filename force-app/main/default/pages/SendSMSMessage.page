@@ -1,0 +1,5 @@
+<apex:page standardController="Lead" extensions="SendSmsMessageController">
+       <apex:form >
+        <apex:commandButton value="Send SMS Message" action="{!sendSMSMessage}" rerender="none"/>
+    </apex:form>
+</apex:page>
