@@ -4,4 +4,5 @@ public class ProspectTriggerHandler
     {
         ProspectTriggerUtility.checkDuplicates(NewProspects);
     }
+
 }

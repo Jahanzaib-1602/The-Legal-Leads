@@ -1,5 +1,5 @@
 <template>
-    <template if:true={hasPhotoIdUrl}>
+    <!-- <template if:true={hasPhotoIdUrl}> -->
         <lightning-card>
         <!-- title="Lead Photo ID"> -->
             <div class="slds-m-around_medium" style="text-align: center">
@@ -17,7 +17,6 @@
                     </p>
                 </template>
             </div>
-
             <template if:true={directImageUrl}>
                 <div class="slds-m-around_medium">
                     <!-- <h3 class="slds-text-heading_small slds-var-m-bottom_x-small">Current Photo ID:</h3> -->
@@ -32,5 +31,5 @@
                 <div class="slds-text-color_error slds-m-around_medium">{error}</div>
             </template>
         </lightning-card>
-    </template>
+    <!-- </template> -->
 </template>

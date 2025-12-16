@@ -1,70 +1,63 @@
 public with sharing class LeadPhotoIDFileUploader {
     @AuraEnabled
     public static String testDownloadFromDrive(String driveUrl) {
-        if (String.isBlank(driveUrl)) {
-            System.debug('Drive URL is blank or null.');
-            return 'Drive URL is blank or null.';
-        }
 
-        String fileId = extractDriveFileId(driveUrl);
-        if (String.isBlank(fileId)) {
-            System.debug('Could not extract file ID from URL: ' + driveUrl);
-            return 'Could not extract file ID from URL.';
-        }
-        System.debug('Extracted File ID: ' + fileId);
-
-        String downloadUrl = 'https://drive.google.com/uc?export=view&id=' + fileId;
-        System.debug('Constructed Download URL: ' + downloadUrl);
-
-        Http http = new Http();
-        HttpRequest req = new HttpRequest();
-        req.setEndpoint(downloadUrl);
-        req.setMethod('GET');
-
-        try {
-            HttpResponse res = http.send(req);
-            System.debug('HTTP Status: ' + res.getStatus());
-            System.debug('HTTP Status Code: ' + res.getStatusCode());
-
-            // Handling redirect
-            if (res.getStatusCode() >= 300 && res.getStatusCode() < 400) {
-                String redirectUrl = res.getHeader('Location');
-                System.debug('Redirect URL: ' + redirectUrl);
-
-                if (redirectUrl != null) {
-                    HttpRequest redirectReq = new HttpRequest();
-                    redirectReq.setEndpoint(redirectUrl);
-                    redirectReq.setMethod('GET');
-
-                    HttpResponse redirectRes = http.send(redirectReq);
-                    System.debug('Redirect HTTP Status: ' + redirectRes.getStatus());
-                    System.debug('Redirect HTTP Status Code: ' + redirectRes.getStatusCode());
-
-                    if (redirectRes.getStatusCode() == 200) {
-                        Integer bodyLength = redirectRes.getBodyAsBlob().size();
-                        System.debug('Downloaded file size after redirect: ' + bodyLength);
-                        return 'Success after redirect! Downloaded file size: ' + bodyLength + ' bytes.';
-                    } else {
-                        System.debug('Failed to download after redirect. Status code: ' + redirectRes.getStatusCode() + ' Body: ' + redirectRes.getBody());
-                        return 'Failed after redirect. HTTP Status: ' + redirectRes.getStatus() + ' Body: ' + redirectRes.getBody();
-                    }
-                } else {
-                    return 'Redirect location header is missing.';
-                }
-            } else if (res.getStatusCode() == 200) {
-                Integer bodyLength = res.getBodyAsBlob().size();
-                System.debug('Response Body Size (bytes): ' + bodyLength);
-                return 'Success! Downloaded file size: ' + bodyLength + ' bytes.';
-            } else {
-                System.debug('Failed to download file. Status code: ' + res.getStatusCode() + ' Body: ' + res.getBody());
-                return 'Failed to download file. HTTP Status: ' + res.getStatus() + ' Body: ' + res.getBody();
-            }
-        } catch (Exception ex) {
-            System.debug('Exception during HTTP callout (testDownloadFromDrive): ' + ex.getMessage());
-            System.debug('Stack Trace (testDownloadFromDrive): ' + ex.getStackTraceString());
-            return 'Exception during HTTP callout (testDownloadFromDrive): ' + ex.getMessage();
-        }
+    if (String.isBlank(driveUrl)) {
+        return 'Drive URL is blank or null.';
     }
+
+    Map<String, String> info = extractDriveFileId(driveUrl);
+    String provider = info.get('provider');
+    String fileId = info.get('fileId');
+
+    if (String.isBlank(fileId)) {
+        return 'Could not extract file ID from URL.';
+    }
+
+    if (provider != 'google') {
+        return 'This test method only supports Google Drive URLs.';
+    }
+
+    String downloadUrl = 'https://drive.google.com/uc?export=view&id=' + fileId;
+
+    Http http = new Http();
+    HttpRequest req = new HttpRequest();
+    req.setEndpoint(downloadUrl);
+    req.setMethod('GET');
+
+    try {
+        HttpResponse res = http.send(req);
+
+        if (res.getStatusCode() == 200) {
+            Integer bodyLength = res.getBodyAsBlob().size();
+            return 'Success! Downloaded file size: ' + bodyLength + ' bytes.';
+        }
+
+        if (res.getStatusCode() >= 300 && res.getStatusCode() < 400) {
+            String redirectUrl = res.getHeader('Location');
+
+            if (redirectUrl != null) {
+                HttpRequest req2 = new HttpRequest();
+                req2.setEndpoint(redirectUrl);
+                req2.setMethod('GET');
+
+                HttpResponse res2 = http.send(req2);
+
+                if (res2.getStatusCode() == 200) {
+                    Integer size2 = res2.getBodyAsBlob().size();
+                    return 'Success after redirect! Downloaded size: ' + size2 + ' bytes.';
+                }
+            }
+
+            return 'Redirect failed or missing location.';
+        }
+
+        return 'Failed: HTTP ' + res.getStatusCode() + ' — ' + res.getBody();
+
+    } catch (Exception ex) {
+        return 'Exception: ' + ex.getMessage();
+    }
+}
 
     @AuraEnabled
     public static String downloadAndUploadPhotoIdFile(Id leadId) {
@@ -83,17 +76,17 @@ public with sharing class LeadPhotoIDFileUploader {
         String driveUrl = leadRecord.Photo_ID_URL__c;
         System.debug('Photo_ID_URL__c from Lead: ' + driveUrl); // Logging the source URL
 
-        String driveFileId = extractDriveFileId(driveUrl);
-        if (String.isBlank(driveFileId)) {
-            System.debug('Could not extract Google Drive File ID from URL: ' + driveUrl);
-            throw new AuraHandledException('Could not extract Google Drive File ID from URL.');
-        }
-        System.debug('Extracted Drive File ID: ' + driveFileId);
+        try{
+            Map<String, String> info = extractDriveFileId(driveUrl);
+            String provider = info.get('provider');
+            String fileId = info.get('fileId');
+            System.debug('leadId: ' + leadId);
+            System.debug('provider: ' + provider);
+            System.debug('fileId: ' + fileId);
 
-        // Helper method to download and upload file, and linking to Lead
-        try {
-            return GoogleDriveFileService.downloadAndUploadDriveImage(leadId, driveFileId);
-        } catch (Exception ex) {
+            return GoogleDriveFileService.downloadAndUploadDriveImage(leadId, fileId, provider);
+        }
+         catch (Exception ex) {
             System.debug('Exception in downloadAndUploadPhotoIdFile during call to GoogleDriveFileService: ' + ex.getMessage());
             System.debug('Stack Trace (downloadAndUploadPhotoIdFile): ' + ex.getStackTraceString());
             //throw new AuraHandledException('Error processing Google Drive file: ' + ex.getMessage());
@@ -107,14 +100,39 @@ public with sharing class LeadPhotoIDFileUploader {
         }
     }
 
-    private static String extractDriveFileId(String url) {
-        if (url == null) return null;
 
-        Pattern p = Pattern.compile('/d/([a-zA-Z0-9_-]+)');
-        Matcher m = p.matcher(url);
-        if (m.find()) {
-            return m.group(1);
-        }
-        return null;
+    private static Map<String, String> extractDriveFileId(String url) {
+    Map<String, String> info = new Map<String, String>();
+    if (String.isBlank(url)) {
+        return info;
     }
+    String u = url.toLowerCase();
+
+    if (u.contains('drive.google.com')) {
+        Pattern p1 = Pattern.compile('/d/([a-zA-Z0-9-_]+)');
+        Matcher m1 = p1.matcher(url);
+        if (m1.find()) {
+            info.put('provider', 'google');
+            info.put('fileId', m1.group(1));
+            return info;
+        }
+    }
+
+     if (u.contains('dropbox.com')) {
+        info.put('provider', 'dropbox');
+        info.put('fileId', url);
+        return info;
+    }
+
+    if (u.contains('onedrive.live.com') || u.contains('1drv.ms') || u.contains('sharepoint.com')) {
+        info.put('provider', 'onedrive');
+        info.put('fileId', url);
+        return info;
+    }
+
+    info.put('provider', 'direct');
+    info.put('fileId', url);
+    return info;
+}
+
 }

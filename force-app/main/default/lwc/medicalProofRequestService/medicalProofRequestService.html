@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Request Medical Proof" icon-name="standard:contact">
+        <div class="slds-p-around_small">
+            <p class="slds-text-body_regular slds-m-bottom_small">
+                Send a Medical Proof Request via Email and SMS. When they reply with attachments, files will be saved to the record.
+            </p>
+
+            <div class="slds-grid slds-grid_align-center slds-wrap">
+                <div class="slds-col">
+                    <lightning-button
+                        label="Send Medical Proof Request"
+                        title="Send medical proof request via Email and SMS"
+                        onclick={handleCombinedRequest}
+                        variant="brand"
+                        class="request-button"
+                        disabled={isButtonDisabled}
+                        aria-live="polite">
+                    </lightning-button>
+                </div>
+
+                <div class="slds-col slds-align-middle">
+                    <template if:true={isLoading}>
+                        <lightning-spinner size="small" alternative-text="Sending requests"></lightning-spinner>
+                    </template>
+                </div>
+            </div>
+
+            <template if:true={message}>
+                <div class="slds-m-top_small">
+                    <p class="slds-text-color_success" if:true={isSuccess}>{message}</p>
+                    <p class="slds-text-color_error" if:true={isError}>{message}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

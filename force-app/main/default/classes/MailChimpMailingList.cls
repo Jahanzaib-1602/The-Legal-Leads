@@ -39,11 +39,9 @@ public class MailChimpMailingList {
                 System.debug(jsonData);
                 Http http= new Http();
                 HttpRequest req = new HttpRequest();
-                req.setMethod('PUT');
                 req.setEndpoint(url);
-                // for pushing the code to github
-                req.setHeader('Authorization', 'Bearer' + + System.Label.Mailchimp_API_Key);
-
+                req.setMethod('PUT');
+                req.setHeader('Authorization', 'Bearer YOUR_MAILCHIMP_API_KEY');
                 req.setHeader('Content-Type','application/json');
                 req.setBody(jsonData);
                 HttpResponse response = http.send(req);

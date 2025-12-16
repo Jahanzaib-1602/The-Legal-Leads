@@ -1,4 +1,4 @@
-trigger ProspectTrigger on Lead (before insert, after update) 
+trigger ProspectTrigger on Lead (before insert, after update,after insert) 
 {
     if(Trigger.isBefore)
     {
@@ -13,7 +13,7 @@ trigger ProspectTrigger on Lead (before insert, after update)
             Plaid_Prospect__e plaidEvent = new Plaid_Prospect__e();
             EventBus.publish(plaidEvent);
             System.debug('In ProspectTrigger - Trigger.isUpdate - Data Changed');
-        }
-
+        }        
     }
+    
 }

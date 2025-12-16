@@ -56,6 +56,12 @@ private class PandadocQuestionnaireSenderTest1 {
                     res.setStatusCode(202);
                 }
             }
+            // 6 Send reminder 
+            else if (req.getMethod() == 'POST' && endpoint.contains('/send-reminder')) {
+                res.setStatusCode(200);
+                res.setBody('{"status":"Reminder sent"}');
+            }
+         
             // Fallback
             else {
                 res.setBody('{"detail": "Mock endpoint not found"}');
@@ -128,7 +134,7 @@ private class PandadocQuestionnaireSenderTest1 {
         Test.setMock(HttpCalloutMock.class, new PandadocMock(false, false));
 
         Test.startTest();
-        PandadocQuestionnaireSender.PandaDocResponse result = PandadocQuestionnaireSender.sendToSecondary(l.Id);
+        PandadocQuestionnaireSender1.PandaDocResponse result = PandadocQuestionnaireSender1.sendToSecondary(l.Id);
         Test.stopTest();
 
         // Verify response
@@ -222,4 +228,25 @@ private class PandadocQuestionnaireSenderTest1 {
         System.assertEquals('testDocId123', updatedLead.PandaDoc_CMD_HIPAA_Id__c, 'PandaDoc ID should still be saved');
         System.assertEquals('http://mock.url/sign', updatedLead.PandaDoc_CMD_HIPAA_URL__c, 'PandaDoc URL should still be saved');
     }
+    
+    @isTest static void testSendHIPAAQuestionAire_ReuseExistingSuccess() {
+        Lead testLead = new Lead(
+            FirstName = 'Test', LastName = 'User', Email = 'test@example.com', Company = 'Test Company',
+            PandaDoc_CMD_HIPAA_Id__c = 'existingDoc123',
+            // Set an expiry date in the future
+            PandaDoc_CMD_Expiry__c = Datetime.now().addDays(10)
+        );
+        insert testLead;
+    
+        Test.setMock(HttpCalloutMock.class, new PandadocMock(false, false));
+        Test.startTest();
+        PandadocQuestionnaireSender1.PandaDocResponse response = PandadocQuestionnaireSender1.sendToPrimary(testLead.Id);
+        Test.stopTest();
+    
+        System.assertEquals(null, response.error);
+        System.assertEquals('Reused existing document and reminder sent successfully.', response.status);
+        System.assertEquals('existingDoc123', response.documentId);
+    }
+    
+    
 }

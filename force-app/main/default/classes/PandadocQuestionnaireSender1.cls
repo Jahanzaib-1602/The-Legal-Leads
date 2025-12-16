@@ -17,25 +17,18 @@ public with sharing class PandadocQuestionnaireSender1 {
         @AuraEnabled public String message;
     }
     
-    // ===================================================
-    // PUBLIC METHODS - Send to Primary Email + SMS
-    // ===================================================
     @AuraEnabled
     public static PandaDocResponse sendToPrimary(String leadId) {
         return sendCombinedDocument(leadId, true);
     }
     
-    // ===================================================
-    // PUBLIC METHODS - Send to Secondary Email + SMS
-    // ===================================================
+    
     @AuraEnabled
     public static PandaDocResponse sendToSecondary(String leadId) {
         return sendCombinedDocument(leadId, false);
     }
     
-    // ===================================================
-    // UNIFIED METHOD - Creates Document + Sends Email + Sends SMS
-    // ===================================================
+   
     private static PandaDocResponse sendCombinedDocument(String leadId, Boolean usePrimary) {
         String methodName = usePrimary ? 'sendToPrimary' : 'sendToSecondary';
         System.debug('[' + methodName + '] START for LeadId=' + leadId);
